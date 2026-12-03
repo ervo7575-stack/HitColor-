@@ -5,11 +5,12 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
+import net.minecraft.text.LiteralText;
 
 public class HitColorScreen extends Screen {
 
     public HitColorScreen() {
-        super(Text.literal("HITCOLOR"));
+        super(new LiteralText("HITCOLOR"));
     }
 
     @Override
@@ -19,11 +20,11 @@ public class HitColorScreen extends Screen {
         addDrawableChild(new ButtonWidget(
             center - 100, height / 2 - 65,
             200, 25,
-            Text.literal("HitColor: " +
+            new LiteralText("HitColor: " +
                 (HitColorClient.enabled ? "ON" : "OFF")),
             button -> {
                 HitColorClient.enabled = !HitColorClient.enabled;
-                button.setMessage(Text.literal(
+                button.setMessage(new LiteralText(
                     "HitColor: " +
                     (HitColorClient.enabled ? "ON" : "OFF")
                 ));
@@ -48,7 +49,7 @@ public class HitColorScreen extends Screen {
                 center - 100 + (i % 3) * 68,
                 height / 2 - 20 + (i / 3) * 35,
                 64, 25,
-                Text.literal(names[i]),
+                new LiteralText(names[i]),
                 button -> HitColorClient.hitColor = color
             ));
         }
@@ -56,7 +57,7 @@ public class HitColorScreen extends Screen {
         addDrawableChild(new ButtonWidget(
             center - 100, height / 2 + 65,
             200, 25,
-            Text.literal("CLOSE"),
+            new LiteralText("CLOSE"),
             button -> close()
         ));
     }
