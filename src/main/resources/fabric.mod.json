@@ -1,0 +1,21 @@
+
+{
+  "schemaVersion": 1,
+  "id": "hitcolor",
+  "version": "${version}",
+  "name": "HitColor",
+  "description": "Custom HitColor PvP Mod",
+  "authors": ["ervo"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.ervo.hitcolor.HitColorClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.25",
+    "minecraft": "1.18.2",
+    "java": ">=17",
+    "fabric": "*"
+  }
+}
