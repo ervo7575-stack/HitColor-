@@ -5,10 +5,16 @@ plugins {
 
 version = '1.0.0'
 group = 'com.ervo'
-archivesBaseName = 'HitColor'
+
+base {
+    archivesName = 'HitColor'
+}
 
 repositories {
     mavenCentral()
+    maven {
+        url = 'https://maven.fabricmc.net/'
+    }
 }
 
 dependencies {
